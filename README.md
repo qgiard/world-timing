@@ -21,7 +21,7 @@ Aucun Mac n'est requis : la compilation tourne sur un runner macOS GitHub.
 
 ## Signer et installer
 
-**Téléchargement direct** : https://github.com/qgiard/world-timing/releases/download/v1.0/WorldTiming-unsigned.ipa
+**Téléchargement direct** : https://github.com/qgiard/world-timing/releases/download/v1.1/WorldTiming-unsigned.ipa
 
 L'IPA n'est pas signé, c'est volontaire : tu le signes avec ton propre identifiant Apple.
 
@@ -35,7 +35,7 @@ L'IPA n'est pas signé, c'est volontaire : tu le signes avec ton propre identifi
 - Si le bundle identifier `com.qgiard.worldtiming` entre en conflit, change `PRODUCT_BUNDLE_IDENTIFIER` dans `project.yml`.
 - Les notifications sont **locales** : elles partent à l'ouverture de l'app ou lors d'un réveil en arrière-plan. Une vraie notification push demanderait un serveur et un compte payant.
 
-## Structure
+## Logo\n\n`Brand/make-icon.ps1` redessine l'icone (1024x1024, fond noir, sans alpha) dans `Assets/Assets.xcassets/AppIcon.appiconset/`.\n\n## Structure
 
 ```
 project.yml                 projet XcodeGen
