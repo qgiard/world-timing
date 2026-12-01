@@ -22,6 +22,7 @@ targets:
     platform: iOS
     sources:
       - path: Sources
+      - path: Assets
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.qgiard.worldtiming
@@ -29,4 +30,4 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         TARGETED_DEVICE_FAMILY: "1"
         SUPPORTS_MACCATALYST: NO
-        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
