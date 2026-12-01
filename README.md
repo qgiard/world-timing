@@ -21,6 +21,8 @@ Aucun Mac n'est requis : la compilation tourne sur un runner macOS GitHub.
 
 ## Signer et installer
 
+**Téléchargement direct** : https://github.com/qgiard/world-timing/releases/download/v1.0/WorldTiming-unsigned.ipa
+
 L'IPA n'est pas signé, c'est volontaire : tu le signes avec ton propre identifiant Apple.
 
 - **Windows** : [Sideloadly](https://sideloadly.io) → glisser l'IPA → Apple ID → Start.
