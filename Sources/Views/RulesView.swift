@@ -7,7 +7,7 @@ struct RulesView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     SectionCard(
                         title: "Ce que fait l'app",
-                        body: "Elle calcule un score de repli sur EUNL (iShares Core MSCI World, EUR) et signale les extrêmes de surachat. Elle ne passe aucun ordre."
+                        text: "Elle calcule un score de repli sur EUNL (iShares Core MSCI World, EUR) et signale les extrêmes de surachat. Elle ne passe aucun ordre."
                     ) {
                         Bullet("Achat : gradué, de 0 à 100")
                         Bullet("Vente : un seul cas de figure, rare et confirmé")
@@ -16,7 +16,7 @@ struct RulesView: View {
 
                     SectionCard(
                         title: "Déclencheurs d'achat",
-                        body: "Le score additionne, dans cet ordre de poids :"
+                        text: "Le score additionne, dans cet ordre de poids :"
                     ) {
                         Rule(weight: "+30", text: "RSI(2) < 5")
                         Rule(weight: "+20", text: "RSI(2) de 5 à 10")
@@ -31,7 +31,7 @@ struct RulesView: View {
 
                     SectionCard(
                         title: "Seuils d'action",
-                        body: "Le score est plafonné à 100."
+                        text: "Le score est plafonné à 100."
                     ) {
                         Bullet("65 et plus : déployer la poche")
                         Bullet("45 à 64 : déployer une fraction")
@@ -41,7 +41,7 @@ struct RulesView: View {
 
                     SectionCard(
                         title: "Déclencheur de vente",
-                        body: "Un seul, et il exige les deux conditions simultanément :"
+                        text: "Un seul, et il exige les deux conditions simultanément :"
                     ) {
                         Rule(weight: "RSI(2) > 95", text: "ET RSI(14) > 70")
                         Bullet("Alléger 20 % de la poche, jamais le cœur")
@@ -50,17 +50,17 @@ struct RulesView: View {
 
                     SectionCard(
                         title: "Le RSI(2) seul ne vend pas",
-                        body: "Mesuré sur 3 742 séances de MSCI World, RSI(2) > 95 seul donne 51 % de baisse le lendemain : inutilisable. Avec RSI(14) > 70, la fiabilité monte à 63 % (t = −2,5). C'est pour ça que les deux conditions sont obligatoires."
+                        text: "Mesuré sur 3 742 séances de MSCI World, RSI(2) > 95 seul donne 51 % de baisse le lendemain : inutilisable. Avec RSI(14) > 70, la fiabilité monte à 63 % (t = −2,5). C'est pour ça que les deux conditions sont obligatoires."
                     ) {}
 
                     SectionCard(
                         title: "Pourquoi racheter vite",
-                        body: "Le sous-jacent gagne +5 points de base par séance en moyenne. Chaque séance hors marché coûte ce drift : l'app affiche donc un compteur dès qu'un allègement est en cours, et signale le dépassement à 3 séances."
+                        text: "Le sous-jacent gagne +5 points de base par séance en moyenne. Chaque séance hors marché coûte ce drift : l'app affiche donc un compteur dès qu'un allègement est en cours, et signale le dépassement à 3 séances."
                     ) {}
 
                     SectionCard(
                         title: "Ce que ça vaut réellement",
-                        body: "Backtest 15 ans, coûts 5 bp par côté, ETF MSCI World en euros :"
+                        text: "Backtest 15 ans, coûts 5 bp par côté, ETF MSCI World en euros :"
                     ) {
                         Stat(label: "CAGR si l'on ne touche à rien", value: "12,5 %")
                         Stat(label: "CAGR avec 20 % de poche tradée", value: "10,5 %")
@@ -74,7 +74,7 @@ struct RulesView: View {
 
                     SectionCard(
                         title: "Garde-fous",
-                        body: nil
+                        text: nil
                     ) {
                         Bullet("PEA uniquement : en CTO, 30 % sur le résultat net annuel mangent l'edge")
                         Bullet("Ordres limites, jamais au marché")
@@ -85,7 +85,7 @@ struct RulesView: View {
 
                     SectionCard(
                         title: "Limites de la mesure",
-                        body: "Une seule période testée (2012-2026), très haussière et riche en reprises en V. Source des cours : Yahoo Finance, EUNL.DE et IWDA.AS. Aucun frais de courtage réel, aucune fiscalité, aucun spread variable n'est modélisé."
+                        text: "Une seule période testée (2012-2026), très haussière et riche en reprises en V. Source des cours : Yahoo Finance, EUNL.DE et IWDA.AS. Aucun frais de courtage réel, aucune fiscalité, aucun spread variable n'est modélisé."
                     ) {}
                 }
                 .padding(16)
@@ -98,15 +98,15 @@ struct RulesView: View {
 
 private struct SectionCard<Content: View>: View {
     let title: String
-    let body: String?
+    let text: String?
     @ViewBuilder let content: Content
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.headline)
-            if let body {
-                Text(body)
+            if let text {
+                Text(text)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
